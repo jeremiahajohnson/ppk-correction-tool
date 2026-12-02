@@ -1,5 +1,8 @@
 # PPK Image Tool
 
+<img width="1112" height="932" alt="image" src="https://github.com/user-attachments/assets/d94d0625-cb4a-4c13-95d9-3b127a48be25" />
+
+
 Windows/macOS desktop app (Electron + TypeScript) that applies **PPK (post-processed kinematic) GNSS correction** to a folder of drone JPEGs:
 
 1. Reads EXIF GPS + capture times of the images → flight location and UTC time window.
