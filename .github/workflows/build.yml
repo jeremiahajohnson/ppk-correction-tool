@@ -1,32 +1,29 @@
 name: build
-on: [push, workflow_dispatch]
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
 jobs:
   package:
     strategy:
+      fail-fast: false
       matrix:
-        include:
-          - os: windows-latest
-          - os: macos-13       # x64
-          - os: macos-latest   # arm64
+        os: [windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
-    defaults: { run: { shell: bash } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - if: runner.os == 'Windows'
-        uses: msys2/setup-msys2@v2
-        with: { msystem: MINGW64, install: "make mingw-w64-x86_64-gcc git" }
+        with:
+          node-version: 22
       - run: npm ci
       - run: npm test
-      - name: Build RTKLIB (Windows, MinGW)
-        if: runner.os == 'Windows'
-        shell: msys2 {0}
-        run: node scripts/build-rtklib.js
-        env: { MAKE: make }
-      - name: Build RTKLIB (macOS)
-        if: runner.os == 'macOS'
-        run: node scripts/build-rtklib.js
       - run: npm run dist
       - uses: actions/upload-artifact@v4
-        with: { name: installer-${{ matrix.os }}, path: "release/*.{dmg,exe}" }
+        with:
+          name: installer-${{ matrix.os }}
+          path: |
+            release/*.dmg
+            release/*.exe
