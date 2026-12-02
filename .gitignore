@@ -1,0 +1,15 @@
+node_modules
+dist
+release
+vendor
+tmp
+
+.DS_Store
+*.log
+*.obs
+*.jpg
+*.jpeg
+*.pos
+ppk_report.csv
+ppk_result.json
+.env

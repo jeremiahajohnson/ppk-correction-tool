@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: blob: data:; worker-src 'self' blob:; child-src 'self' blob:">
+<title>PPK Image Tool</title>
+<link rel="stylesheet" href="assets/esri/themes/light/main.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>PPK Image Tool</h1>
+<p class="sub">Correct drone image EXIF positions with post-processed kinematic (PPK) GNSS using the nearest NOAA CORS base station.</p>
+
+<section>
+  <div class="row"><label>Image folder (JPEG)</label><input id="imageDir" readonly><button id="pickImages">Browse…</button></div>
+  <div class="row"><label>Rover GNSS file (RINEX / UBX)</label><input id="roverFile" readonly><button id="pickRover">Browse…</button></div>
+  <div class="row" id="outRow"><label>Output folder</label><input id="outputDir" readonly placeholder="Default: &lt;image folder&gt;_ppk_corrected (new sibling folder)"><button id="pickOut">Browse…</button></div>
+</section>
+
+<details>
+  <summary>Advanced settings</summary>
+  <div class="grid">
+    <label>Assumed camera UTC offset (hours)<input id="tz" type="number" step="0.5" title="Used only when EXIF has no GPS time or offset tag"></label>
+    <label>Camera time offset (s)<input id="timeOffset" type="number" step="0.001" value="0" title="Added to image timestamps to get GNSS time (shutter latency / clock error)"></label>
+    <label>Min. solution quality<select id="quality"><option value="float">Float or fixed</option><option value="fix">Fixed only</option><option value="any">Any</option></select></label>
+    <label>Force base station ID<input id="station" placeholder="auto (e.g. p041)"></label>
+    <label>Max baseline (km)<input id="maxBaseline" type="number" value="100"></label>
+    <label>Rover frequencies<select id="freq"><option value="l1+l2">L1+L2 (dual)</option><option value="l1">L1 only</option></select></label>
+    <label>Lever arm forward (m)<input id="lvF" type="number" step="0.01" value="0"></label>
+    <label>Lever arm right (m)<input id="lvR" type="number" step="0.01" value="0"></label>
+    <label>Lever arm down (m)<input id="lvD" type="number" step="0.01" value="0" title="Antenna→camera, positive = camera below antenna"></label>
+  </div>
+</details>
+
+<div class="actions"><button id="run" class="primary">Run PPK correction</button><button id="openOut" disabled>Open output folder</button></div>
+<div id="status">Idle</div>
+<progress id="bar" value="0" max="1"></progress>
+<section id="mapPanel" hidden>
+  <div class="maphead">
+    <div id="legend"></div>
+    <div class="mapctl">
+      <label title="Max horizontal std-dev for a green point">Good if σ ≤ <input id="goodSd" type="number" step="0.01" min="0" value="0.10" style="width:60px"> m</label>
+      <label class="chk"><input type="checkbox" id="goodFix" checked> fixed only</label>
+      <label title="Optional. With a key the ArcGIS imagery basemap is used; otherwise public Esri World Imagery tiles.">API key <input id="apiKey" type="password" placeholder="optional" style="width:110px"></label>
+    </div>
+  </div>
+  <div id="mapNote"></div>
+  <div id="map"></div>
+</section>
+<div id="summary"></div>
+<pre id="log"></pre>
+<script src="map.bundle.js"></script>
+<script src="renderer.js"></script>
+</body>
+</html>

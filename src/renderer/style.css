@@ -1,0 +1,19 @@
+body { font: 14px -apple-system, Segoe UI, Roboto, sans-serif; margin: 20px 28px; color: #222; background: #fafafa; }
+h1 { margin: 0 0 4px; font-size: 22px; } .sub { color: #666; margin: 0 0 16px; }
+section, details { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
+.row { display: flex; align-items: center; gap: 8px; margin: 6px 0; } .row > label:first-child { width: 220px; flex: none; }
+.row input:not([type=checkbox]), .row select { flex: 1; padding: 6px; } .chk { display: flex; gap: 6px; align-items: center; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; } .grid label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #444; }
+.grid input, .grid select { padding: 6px; font-size: 14px; }
+button { padding: 7px 14px; border: 1px solid #bbb; border-radius: 6px; background: #f3f3f3; cursor: pointer; }
+button.primary { background: #0b6bcb; color: #fff; border-color: #0b6bcb; font-weight: 600; } button:disabled { opacity: .5; cursor: default; }
+.actions { display: flex; gap: 10px; margin: 12px 0; } #status { font-weight: 600; margin-bottom: 4px; } progress { width: 100%; height: 10px; }
+#summary { margin: 10px 0; } #summary table { border-collapse: collapse; width: 100%; font-size: 12px; background: #fff; }
+#summary td, #summary th { border: 1px solid #e2e2e2; padding: 3px 6px; text-align: left; } .ok { color: #1a7f37; } .bad { color: #b42318; }
+#log { background: #111; color: #cfe; padding: 10px; border-radius: 8px; height: 240px; overflow: auto; font-size: 12px; white-space: pre-wrap; }
+#mapPanel { padding: 10px; } #map { height: 480px; border-radius: 6px; overflow: hidden; background: #c9d3dc; }
+.maphead { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; align-items: center; }
+.mapctl { display: flex; gap: 12px; align-items: center; font-size: 12px; } .mapctl input[type=number], .mapctl input[type=password] { padding: 3px; }
+.lg { margin-right: 14px; white-space: nowrap; } .lg i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 1px solid #333; margin-right: 5px; vertical-align: -1px; }
+.lg i.dia { background: #0079c1; border-radius: 0; transform: rotate(45deg) scale(.85); }
+#mapNote { color: #a60; font-size: 12px; min-height: 0; margin-bottom: 4px; }
