@@ -10,8 +10,8 @@ Windows/macOS desktop app (Electron + TypeScript) that applies **PPK (post-proce
 
 You supply: an **image folder** and the drone's **rover raw GNSS observations** (RINEX `.obs/.rnx/.2xo/.2xO…` or u-blox `.ubx`).
 
-## Data sources (and why not "USGS")
-USGS does not operate a public station-RINEX archive. The authoritative public CORS source is NOAA NGS's **CORS Network (NCN)**, which includes many USGS/UNAVCO/state stations. Since 1 Nov 2026 the old `geodesy.noaa.gov/corsdata/` HTTP tree is retired; the app uses the **NOAA Open Data (AWS S3) bucket** `noaa-cors-pds`:
+## Data sources
+The authoritative public CORS source is NOAA NGS's **CORS Network (NCN)**, which includes many USGS/UNAVCO/state stations. Since 1 Nov 2026 the old `geodesy.noaa.gov/corsdata/` HTTP tree is retired; the app uses the **NOAA Open Data (AWS S3) bucket** `noaa-cors-pds`:
 
 | Need | URL |
 |---|---|
