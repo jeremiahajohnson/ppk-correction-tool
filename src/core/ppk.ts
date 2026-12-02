@@ -228,7 +228,10 @@ export async function runPpk(inp: RunPpkInput): Promise<{ epochs: PosEpoch[]; po
   inp.log(`Running rnx2rtkp (${path.basename(bin)})…`);
   await run(bin, args, inp.log, 'rnx2rtkp');
   if (!fs.existsSync(posFile)) throw new Error('rnx2rtkp produced no solution file');
-  const epochs = parsePos(fs.readFileSync(posFile, 'utf8'));
+  const posText = fs.readFileSync(posFile, 'utf8');
+  const ver = /^%\s*program\s*:\s*(.+)$/m.exec(posText)?.[1]?.trim();
+  if (ver) inp.log(`Engine: ${ver} (RTKLIB demo5 fork, based on RTKLIB 2.4.3)`);
+  const epochs = parsePos(posText);
   return { epochs, posFile, confFile };
 }
 

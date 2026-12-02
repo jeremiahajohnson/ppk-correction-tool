@@ -78,3 +78,7 @@ After a run the app shows a map (`@arcgis/core`, bundled locally with esbuild by
 ## Windows build from macOS/Linux
 
 `npm run dist:win` cross-builds an x64 NSIS installer (`release/PPK Image Tool-<ver>-x64.exe`) and a portable exe (`...-portable.exe`). The prebuilt Windows `rnx2rtkp.exe`/`convbin.exe` (RTKLIB demo5 v2.5.1 release, https://github.com/rtklibexplorer/RTKLIB/releases) must be in `resources/bin/win-x64/`; Hatanaka decompression is built in, so no CRX2RNX is needed. Builds are unsigned (Windows SmartScreen will warn). The Windows CI job builds from source instead.
+
+## RTKLIB version
+
+Bundled `rnx2rtkp` and `convbin` are **RTKLIB demo5 "EX" 2.5.1** (rtklibexplorer fork, git `3887538` for the macOS arm64 build compiled from source; the official v2.5.1 prebuilt release for Windows x64). The demo5 fork is derived from upstream RTKLIB **2.4.3 b34** (source header: "rtklib ver.2.4.3 b34"), so it is newer than 2.4.2. Verified from the binaries' version strings and the `.pos` header (`% program : RTKLIB ver.EX 2.5.1`); the app logs this at each run. The Windows binaries were checked by version string only (not executed here).
