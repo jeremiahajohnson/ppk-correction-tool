@@ -40,6 +40,18 @@
     ],
     "extraResources": [
       {
+        "from": "resources/licenses",
+        "to": "licenses"
+      },
+      {
+        "from": "LICENSE",
+        "to": "licenses/LICENSE"
+      },
+      {
+        "from": "THIRD_PARTY_NOTICES.md",
+        "to": "licenses/THIRD_PARTY_NOTICES.md"
+      },
+      {
         "from": "resources/bin/${os}-${arch}",
         "to": "bin",
         "filter": [
