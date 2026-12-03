@@ -1,6 +1,6 @@
 {
   "name": "ppk-image-tool",
-  "version": "0.1.1-test",
+  "version": "0.1.0",
   "description": "Apply PPK (post-processed kinematic) correction to drone image EXIF locations using NOAA CORS base stations and RTKLIB.",
   "main": "dist/main/main.js",
   "author": "PPK Image Tool",
