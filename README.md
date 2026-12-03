@@ -85,3 +85,13 @@ After a run the app shows a map (`@arcgis/core`, bundled locally with esbuild by
 ## RTKLIB version
 
 Bundled `rnx2rtkp` and `convbin` are **RTKLIB demo5 "EX" 2.5.1** (rtklibexplorer fork, git `3887538` for the macOS arm64 build compiled from source; the official v2.5.1 prebuilt release for Windows x64). The demo5 fork is derived from upstream RTKLIB **2.4.3 b34** (source header: "rtklib ver.2.4.3 b34"), so it is newer than 2.4.2. Verified from the binaries' version strings and the `.pos` header (`% program : RTKLIB ver.EX 2.5.1`); the app logs this at each run. The Windows binaries were checked by version string only (not executed here).
+
+## Releasing
+
+Releases are built and published by GitHub Actions (`.github/workflows/build.yml`).
+
+1. Bump `version` in `package.json` (e.g. `npm version 0.2.0 --no-git-tag-version`), commit and push to `main`.
+2. Tag and push: `git tag v0.2.0 && git push origin v0.2.0`.
+3. The workflow builds the Windows NSIS + portable exe and the macOS arm64 dmg, checks the tag matches `package.json`, and creates the GitHub Release (tags containing `-`, e.g. `v0.2.0-rc1`, become prereleases) with generated notes and the installers attached (`PPK-Image-Tool-<version>-<arch>.<ext>`).
+
+Pushes to `main` only upload build artifacts.
