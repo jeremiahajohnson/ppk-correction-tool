@@ -60,6 +60,9 @@ jobs:
           - **macOS (Apple Silicon):** open the `.dmg`, drag *PPK Image Tool* to Applications. The app is unsigned: right-click > Open the first time (or allow it in System Settings > Privacy & Security).
           - **Windows (x64):** run the `-x64.exe` installer, or use the `-portable.exe` with no install. Unsigned, so SmartScreen may warn: More info > Run anyway.
           - Windows and Intel Mac builds are untested on real hardware.
+
+          ---
+          This repository contains code generated or assisted by GitHub CoPilot with auto LLM selected.
           EOF
           gh release create "$GITHUB_REF_NAME" dist-artifacts/*.dmg dist-artifacts/*.exe \
             --generate-notes --notes-file notes-extra.md $flag --title "$GITHUB_REF_NAME" \

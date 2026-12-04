@@ -8,3 +8,7 @@
 - **Esri World Imagery** basemap tiles – © Esri, Maxar, Earthstar Geographics and the GIS User Community. Attribution is shown in the map.
 - **NOAA CORS** observation data (AWS `noaa-cors-pds`), **BKG BRDC** broadcast ephemerides – public data services; please credit the providers.
 - Other npm dependencies (exifr, piexifjs, vitest, TypeScript, electron-builder, esbuild, etc.) retain their own licenses; see `package-lock.json`.
+
+## AI-assistance notice
+
+This repository contains code generated or assisted by GitHub CoPilot with auto LLM selected.

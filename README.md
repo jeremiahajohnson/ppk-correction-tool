@@ -95,3 +95,7 @@ Releases are built and published by GitHub Actions (`.github/workflows/build.yml
 3. The workflow builds the Windows NSIS + portable exe and the macOS arm64 dmg, checks the tag matches `package.json`, and creates the GitHub Release (tags containing `-`, e.g. `v0.2.0-rc1`, become prereleases) with generated notes and the installers attached (`PPK-Image-Tool-<version>-<arch>.<ext>`).
 
 Pushes to `main` only upload build artifacts.
+
+---
+
+This repository contains code generated or assisted by GitHub CoPilot with auto LLM selected.
